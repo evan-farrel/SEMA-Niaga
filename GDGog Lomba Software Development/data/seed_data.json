@@ -1,0 +1,124 @@
+{
+  "cashBalance": 12500000,
+  "activeRole": "admin",
+  "admins": [
+    {
+      "id": "ADM-01",
+      "name": "Sema",
+      "role": "Owner & Otorisator HITL"
+    }
+  ],
+  "cashiers": [
+    {
+      "id": "KSR-01",
+      "name": "Marsa Hernadi Pratiwi",
+      "shift": "Pagi (08:00-15:00)",
+      "transactionsCount": 14
+    },
+    {
+      "id": "KSR-02",
+      "name": "Apriliandari",
+      "shift": "Sore (15:00-22:00)",
+      "transactionsCount": 9
+    }
+  ],
+  "customers": [
+    {
+      "id": "CUST-01",
+      "name": "Satria Mika",
+      "phone": "0895-3275-03576",
+      "tier": "Gold",
+      "points": 420
+    },
+    {
+      "id": "CUST-02",
+      "name": "Evan Farrel Rasendriya",
+      "phone": "0821-3463-7488",
+      "tier": "Silver",
+      "points": 185
+    }
+  ],
+  "products": [
+    {
+      "sku": "SKU-001",
+      "name": "Kopi Arabika Gayo 250g",
+      "category": "Minuman",
+      "stock": 6,
+      "minStock": 15,
+      "price": 95000,
+      "cost": 62000,
+      "dailySales": 4.5,
+      "supplierName": "Koperasi Tani Gayo Mandiri",
+      "discountPct": 0
+    },
+    {
+      "sku": "SKU-002",
+      "name": "Matcha Latte Premix 500g",
+      "category": "Minuman",
+      "stock": 11,
+      "minStock": 20,
+      "price": 78000,
+      "cost": 48000,
+      "dailySales": 3.2,
+      "supplierName": "CV Teh Nusantara",
+      "discountPct": 0
+    },
+    {
+      "sku": "SKU-003",
+      "name": "Tumbler Bambu Eko 450ml",
+      "category": "Merchandise",
+      "stock": 68,
+      "minStock": 15,
+      "price": 145000,
+      "cost": 80000,
+      "dailySales": 0.4,
+      "supplierName": "Perajin Bambu Purworejo",
+      "discountPct": 0
+    },
+    {
+      "sku": "SKU-004",
+      "name": "Gula Aren Cair Organik 500ml",
+      "category": "Bahan Baku",
+      "stock": 28,
+      "minStock": 12,
+      "price": 42000,
+      "cost": 26000,
+      "dailySales": 2.8,
+      "supplierName": "UMKM Gula Semut Banyumas",
+      "discountPct": 0
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "ORD-8821",
+      "customerId": "CUST-01",
+      "customer": "Satria Mika",
+      "cashier": "Online Store",
+      "sku": "SKU-001",
+      "item": "Kopi Arabika Gayo 250g (2x)",
+      "total": 190000,
+      "status": "DELIVERED_DAMAGED_CLAIM",
+      "evidence": "Foto kemasan vakum sobek saat tiba (terverifikasi resi kurir)"
+    },
+    {
+      "orderId": "ORD-8824",
+      "customerId": "CUST-02",
+      "customer": "Evan Farrel Rasendriya",
+      "cashier": "Marsa Hernadi Pratiwi",
+      "sku": "SKU-003",
+      "item": "Tumbler Bambu Eko 450ml (1x)",
+      "total": 145000,
+      "status": "COMPLETED",
+      "evidence": "Transaksi Kasir POS lunas"
+    }
+  ],
+  "purchaseOrders": [],
+  "auditLogs": [
+    {
+      "time": "08:00:00",
+      "actor": "Sistem",
+      "action": "INIT_DATA",
+      "detail": "Data awal toko SEMA Niaga siap digunakan."
+    }
+  ]
+}

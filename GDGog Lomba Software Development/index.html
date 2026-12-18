@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEMA NiagaAgent Mobile — POS &amp; Agen AI UMKM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="mobile-viewport">
+    <div class="mobile-app">
+
+      <header class="mobile-topbar">
+        <div class="topbar-row">
+          <div class="brand">
+            <img src="assets/logo-sema-niaga.png" alt="Logo SEMA Niaga" class="brand-logo" />
+            <div>
+              <h1>SEMA NiagaAgent Mobile</h1>
+              <div class="subtitle-row">
+                <p id="active-user-label" class="subtitle">Admin: Sema (Owner)</p>
+                <span id="db-mode-badge" class="db-badge">Mode Lokal</span>
+              </div>
+            </div>
+          </div>
+          <button id="btn-reset-sim" class="btn-icon-sm" type="button" title="Reset Data Demo">↺</button>
+        </div>
+
+        <div class="role-cash-bar">
+          <div class="role-switcher" role="group" aria-label="Pilih Peran Pengguna">
+            <button class="role-btn active" data-role="admin" type="button">Admin</button>
+            <button class="role-btn" data-role="kasir" type="button">Kasir</button>
+            <button class="role-btn" data-role="pelanggan" type="button">Pelanggan</button>
+          </div>
+          <div class="cash-chip">
+            <span>Kas:</span>
+            <strong id="cash-balance">Rp 12.500.000</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="mobile-content">
+
+        <section id="view-agen" class="mobile-view active">
+          <div class="status-strip">
+            <span>Status Agen AI</span>
+            <span id="agent-status-badge" class="status-badge status-idle">SIAP (IDLE)</span>
+          </div>
+
+          <div class="section-label">Skenario Cepat (Tool Calling)</div>
+          <div class="scenario-scroll">
+            <button class="scenario-btn" data-scenario="restock" type="button">
+              <span class="scenario-tag tag-amber">Stok Kritis</span>
+              <strong>Restock Kopi Gayo</strong>
+              <small>Cek stok &rarr; PO &rarr; HITL Bayar</small>
+            </button>
+            <button class="scenario-btn" data-scenario="refund" type="button">
+              <span class="scenario-tag tag-rose">Komplain</span>
+              <strong>Retur ORD-8821</strong>
+              <small>Verifikasi &rarr; HITL Refund</small>
+            </button>
+            <button class="scenario-btn" data-scenario="promo" type="button">
+              <span class="scenario-tag tag-indigo">Stok Lambat</span>
+              <strong>Promo Tumbler</strong>
+              <small>Analisis &rarr; HITL Diskon 25%</small>
+            </button>
+            <button class="scenario-btn" data-scenario="analisis" type="button">
+              <span class="scenario-tag tag-emerald">Smart Stok</span>
+              <strong>Prediksi Gudang</strong>
+              <small>Hitung Days of Supply</small>
+            </button>
+          </div>
+
+          <form id="agent-command-form" class="command-form">
+            <label for="agent-input" class="sr-only">Instruksi untuk Agen AI</label>
+            <input id="agent-input" type="text" placeholder="Ketik perintah (misal: 'Cek stok matcha')..." autocomplete="off" />
+            <button id="btn-run-agent" class="btn btn-primary" type="submit">Kirim</button>
+          </form>
+
+          <div id="hitl-gate" class="hitl-card hidden" role="region" aria-live="polite">
+            <div class="hitl-header">
+              <span class="hitl-badge"> PERSETUJUAN ADMIN (HITL)</span>
+              <span id="hitl-risk-level" class="risk-pill risk-high">RISIKO TINGGI</span>
+            </div>
+            <h3 id="hitl-title">Konfirmasi Aksi Krusial</h3>
+            <p id="hitl-reason" class="hitl-reason"></p>
+
+            <div class="hitl-details">
+              <div class="hitl-detail-row"><span>Tool:</span><code id="hitl-tool-name"></code></div>
+              <div class="hitl-detail-row"><span>Dampak:</span><strong id="hitl-impact"></strong></div>
+              <div class="hitl-detail-row">
+                <label id="hitl-param-label" for="hitl-param-input">Nilai:</label>
+                <input id="hitl-param-input" type="number" class="hitl-input" />
+              </div>
+            </div>
+
+            <div id="hitl-role-warning" class="role-warning hidden">
+              Anda sedang di mode <strong id="hitl-current-role-text"></strong>. Hanya <strong>Admin</strong> yang dapat mengotorisasi aksi ini.
+              <button id="btn-switch-to-admin" class="btn btn-sm btn-primary" type="button">Pindah ke Mode Admin</button>
+            </div>
+
+            <div id="hitl-actions" class="hitl-actions">
+              <button id="btn-approve-hitl" class="btn btn-success" type="button">✓ Setujui</button>
+              <button id="btn-reject-hitl" class="btn btn-danger" type="button">✕ Tolak</button>
+            </div>
+          </div>
+
+          <div class="trace-header">
+            <h3>Jejak Tool Calling</h3>
+            <span id="trace-count" class="count-pill">0 langkah</span>
+          </div>
+          <div id="execution-trace" class="trace-list">
+            <div class="empty-state">Pilih skenario atau ketik perintah untuk menjalankan agen AI.</div>
+          </div>
+        </section>
+
+        <section id="view-kasir" class="mobile-view">
+          <div class="card-box">
+            <div class="card-box-header">
+              <h2>Kasir POS</h2>
+              <select id="kasir-select" class="compact-select" aria-label="Pilih Kasir"></select>
+            </div>
+            <p class="muted-sm">Pilih produk, masukkan nama pelanggan, lalu sistem otomatis menghitung total dan menyimpannya ke database MySQL / lokal.</p>
+          </div>
+
+          <div class="section-label">Daftar Produk</div>
+          <div id="pos-product-list" class="data-list"></div>
+
+          <div class="card-box pos-cart-box">
+            <div class="card-box-header">
+              <h3>Keranjang Belanja</h3>
+              <span id="pos-total-items" class="count-pill">0 barang</span>
+            </div>
+            <div id="pos-cart-items" class="cart-items-list">
+              <p class="muted-sm">Belum ada item dipilih.</p>
+            </div>
+
+            <div class="pos-controls">
+              <label class="muted-sm" for="pos-customer-name">Nama Pelanggan:</label>
+              <input id="pos-customer-name" type="text" list="customer-datalist" class="compact-select" placeholder="Ketik nama pelanggan..." autocomplete="off" />
+              <datalist id="customer-datalist"></datalist>
+            </div>
+            <div class="pos-controls">
+              <label class="muted-sm" for="pos-discount-input">Diskon Manual (%):</label>
+              <input id="pos-discount-input" type="number" min="0" max="50" value="0" class="hitl-input" />
+            </div>
+            <div class="pos-controls">
+              <span class="muted-sm">Total Harga Otomatis:</span>
+              <strong id="pos-cart-total" class="text-emerald">Rp 0</strong>
+            </div>
+
+            <button id="btn-pos-checkout" class="btn btn-primary btn-full" type="button">Bayar &amp; Simpan Transaksi</button>
+            <p id="pos-feedback" class="pos-feedback"></p>
+            <pre id="mysql-query-log" class="trace-json hidden"></pre>
+          </div>
+        </section>
+
+        <section id="view-pelanggan" class="mobile-view">
+          <div class="card-box">
+            <h2>Data Pelanggan</h2>
+            <p class="muted-sm">Pelanggan baru yang diinput di Kasir POS otomatis masuk ke tabel <code>pelanggan</code> beserta poin loyalitas.</p>
+          </div>
+          <div id="customer-list" class="data-list"></div>
+
+          <div class="section-label">Riwayat Pesanan &amp; Purchase Order</div>
+          <div id="orders-list" class="data-list"></div>
+        </section>
+
+        <section id="view-admin" class="mobile-view">
+          <div class="card-box">
+            <h2>Admin &amp; Ringkasan Database</h2>
+            <p class="muted-sm">Pantau jumlah data di tabel MySQL (<code>pelanggan</code>, <code>kasir</code>, <code>admins</code>, <code>purchase_orders</code>) serta jejak audit Human-AI.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-tile"><span>Pelanggan</span><strong id="stat-customers">0</strong></div>
+            <div class="stat-tile"><span>Kasir</span><strong id="stat-cashiers">0</strong></div>
+            <div class="stat-tile"><span>Admin</span><strong id="stat-admins">0</strong></div>
+            <div class="stat-tile"><span>PO Aktif</span><strong id="stat-pos">0</strong></div>
+          </div>
+
+          <div class="section-header-row">
+            <div class="section-label">Stok Gudang Real-Time</div>
+            <button id="btn-run-stock-insight" class="btn btn-sm btn-primary" type="button">Analisis Stok</button>
+          </div>
+          <div id="stock-insight-box" class="insight-card hidden"></div>
+          <div id="inventory-list" class="data-list"></div>
+
+          <div class="section-label">Audit Trail Kolaborasi Human-AI</div>
+          <div id="audit-log" class="audit-list">
+            <div class="empty-state">Belum ada aktivitas tercatat.</div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navigasi Utama">
+        <button class="nav-btn active" data-view="agen" type="button">
+          <span class="nav-icon">🤖</span><span>Agen AI</span>
+        </button>
+        <button class="nav-btn" data-view="kasir" type="button">
+          <span class="nav-icon">🧾</span><span>Kasir POS</span>
+        </button>
+        <button class="nav-btn" data-view="pelanggan" type="button">
+          <span class="nav-icon">👥</span><span>Pelanggan</span>
+        </button>
+        <button class="nav-btn" data-view="admin" type="button">
+          <span class="nav-icon">🛡️</span><span>Admin &amp; DB</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="modules/api-client.js"></script>
+  <script src="agent/tools-registry.js"></script>
+  <script src="agent/orchestrator.js"></script>
+  <script src="modules/kasir-module.js"></script>
+  <script src="modules/pelanggan-module.js"></script>
+  <script src="modules/admin-module.js"></script>
+  <script src="modules/app.js"></script>
+</body>
+</html>

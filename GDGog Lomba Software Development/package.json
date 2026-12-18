@@ -1,0 +1,19 @@
+{
+  "name": "sema-niaga-agent-mobile",
+  "version": "2.0.0",
+  "description": "Aplikasi Multi-Bahasa (HTML, CSS, JS, TypeScript, PHP, Node.js, Java, Go, C++, SQL, Bash, PowerShell) - SEMA NiagaAgent Mobile",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "analyze": "java java/AnalisisStok.java",
+    "audit:go": "go run go/audit_keuangan.go --json",
+    "check:js": "node --check server.js && node --check api/api-git.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.9.7"
+  }
+}
